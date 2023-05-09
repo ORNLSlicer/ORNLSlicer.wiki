@@ -3,6 +3,15 @@
 </details>
 
 <details open>
+<summary>Users</summary>
+<ul>
+  <li>
+    <a href="Getting-Started-as-a-Developer">Getting Started</a>
+  </li>
+</ul>
+</details>
+
+<details open>
 <summary>Developer Basics</summary>
 <ul>
   <li>
@@ -29,22 +38,11 @@
   <li>
     <a href="GPU-Acceleration-in-Slicer-2">GPU Acceleration in Slicer 2</a>
   </li>
-</ul>
-</details>
-
-<details open>
-<summary>Advanced Topics</summary>
-<ul>
   <li>
     <a href="Building-on-Linux">Building on Linux</a>
   </li>
-  <li>
-    <a href="Libraries-&-their-Licenses">Libraries & their Licenses</a>
-  </li>
 </ul>
 </details>
-
-
 
 <details open>
 <summary>Miscellaneous</summary>
@@ -53,10 +51,13 @@
     <a href="Relevant Papers">Relevant Papers</a>
   </li>
   <li>
-    <a href="Libraries-&-their-Licenses">Libraries & their Licenses</a>
+    <a href="Libraries and their Licenses">Libraries & their Licenses</a>
+  </li>
+ <li>
+    <a href="Citation Information">Citation Information</a>
+  </li>
+<li>
+    <a href="Submitting Issues">Submitting Issues</a>
   </li>
 </ul>
-</details>
-<summary><a href="Submitting-Issues">Submitting Issues</a></summary>
-<summary><a href="Citation Information">Citation Information</a></summary>
 </details>
