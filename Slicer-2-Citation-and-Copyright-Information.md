@@ -1,0 +1,2 @@
+All copyright information can be found at the Office of Scientific and Technical Information's DOECode site [here](https://www.osti.gov/doecode/biblio/97742). Citations in various formats for referencing Slicer 2 can also be found at that location. For convenience, the MLA format is:
+*  Roschli, Alex, Borish, Michael, Barnes, Abigail, Wade, Charles, Crockett, Breanne, White, Liam, and Adkins, Cameron. ORNL Slicer 2 - Open Source Copyright. Computer Software. https://github.com/ORNLSlicer/Slicer-2. Web.
