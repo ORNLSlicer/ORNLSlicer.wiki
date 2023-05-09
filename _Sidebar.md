@@ -6,7 +6,7 @@
 <summary>Users</summary>
 <ul>
   <li>
-    <a href="Getting-Started-as-a-Developer">Getting Started</a>
+    <a href="Previous Releases">Previous Releases</a>
   </li>
 </ul>
 </details>
