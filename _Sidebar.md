@@ -33,21 +33,6 @@
 </details>
 
 <details open>
-<summary>Project Architecture</summary>
-<ul>
-  <li>
-    <a href="OOP-Design-Standards">OOP Design Standards</a>
-  </li>
-  <li>
-    <a href="Slicer-2-Class-Description">Slicer 2 Class Description</a>
-  </li>
-  <li>
-    <a href="Unit-Class-basic-explanation-(also-example-on-getting-settings)">Unit Class Explanation</a>
-  </li>
-</ul>
-</details>
-
-<details open>
 <summary>Advanced Topics</summary>
 <ul>
   <li>
