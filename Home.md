@@ -10,7 +10,7 @@ This will house all the documentation for ORNL Slicer 2's inner workings, how to
 
 [[Relevant Papers]]
 
-[[Citation Information]]
+[[Citation Information | Slicer 2 Citation and Copyright Information]]
 
 # Developers:
 
