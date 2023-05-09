@@ -57,7 +57,7 @@
     <a href="Libraries and their Licenses">Libraries & their Licenses</a>
   </li>
  <li>
-    <a href="Citation Information">Citation Information</a>
+    <a href="Slicer 2 Citation and Copyright Information">Citation Information</a>
   </li>
 <li>
     <a href="Submitting Issues">Submitting Issues</a>
