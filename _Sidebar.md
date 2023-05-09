@@ -54,7 +54,7 @@
     <a href="Relevant Papers">Relevant Papers</a>
   </li>
   <li>
-    <a href="Slicer 2 License and Library Licenses">Libraries & their Licenses</a>
+    <a href="Slicer 2 License and Library Licenses">Slicer 2 License and Library Licenses</a>
   </li>
  <li>
     <a href="Slicer 2 Citation and Copyright Information">Citation Information</a>
