@@ -8,9 +8,9 @@ This will house all the documentation for ORNL Slicer 2's inner workings, how to
 
 [[Submitting Issues]]
 
-[[Relevant Papers/Citation Information]]
+[[Relevant Papers]]
 
-[[License Information]]
+[[Citation Information]]
 
 # Developers:
 
