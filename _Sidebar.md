@@ -48,4 +48,5 @@
 
 <details open>
 <summary><a href="Submitting-Issues">Submitting Issues</a></summary>
+<summary><a href="Citation Information">Citation Information</a></summary>
 </details>
