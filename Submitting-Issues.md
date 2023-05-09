@@ -4,7 +4,7 @@ All bugs and wishlist items should be listed in our issue tracker.  Further, any
 Additionally, because most individuals have read/write permissions, manipulation of issues is permitted.  This is due to the settings provided by Git and there is nothing to be done about it.  That means, you could close someone else's issue.  The simple rule is you do not alter an issue opened by another individual.  You can obviously comment, but for example, closing another individual's issue without their consent is unacceptable.  Coordinate with the individual if possible to get the issue closed.
 
 # Required Format
-All issues must follow the format shown below.  If you are unfamiliar with wiki markup, click edit at the top of the page to see how to generate the format below.  (Spoiler: the headings are done with ##)
+All issues must follow the format shown below.  If you are unfamiliar with wiki markup, click edit at the top of the page to see how to generate the format below. An issue template is provided when you go to the Issues page.  (Spoiler: the headings are done with ##)
 ***
 ## Expected Behavior
 Self-Explanatory.
