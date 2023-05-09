@@ -68,20 +68,7 @@ You will need a few things before you begin development on the project. You shou
 
 
 # Setting up the Project
-
-Before you can build and run Slicer 2, you need to build the dependency project and copy the necessary files to the Qt directory.
-1. Clone the [QtHttpServer Repo](https://github.com/mdfbaam/qthttpserver.git) using your git client of choice.
-2. From your git client, switch to the `5.15` branch of the QtHttpServer project.
-3. Open the QtHttpServer project by navigating to the directory that you checked it out to and double click the `qthttpserver.pro` file. It should open the project in Qt Creator.
-4.  Accept the default project configuration.
-5. Build the project.
-6. Navigate to the projects build folder. It is located with the project repo and named `build-qthttpserver-[whatever_build_config]`.
-7. Locate three folders in the build directory: `bin`, `lib`, and `include`. Copy the contents of those folders to `C:\Qt\5.12.2\msvc2019_64\bin`, `C:\Qt\5.12.2\msvc2019_64\lib`, and `C:\Qt\5.12.2\msvc2019_64\include`, respectively. Be sure to also copy the contents of `[build_directory]\lib\cmake` to `C:\Qt\5.12.2\msvc2019_64\lib\cmake`
-8. (Optional) . To confirm that all of the necessary files were copied to the correct location, run the project. It will create a server on a random port. If successful, it will output the address/port as a qDebug statement. You can open a browser, enter that location, and the default handler should respond with “Hello World” in your browser.
-9. If you are having significant issues with this dependency and don't plan on any network dev, you can skip this process.  However, you'll need to comment out the 1-2 files in Slicer 2 that utilize this class.
-
-Now that you have the required dependencies, you can clone, build, and run Slicer 2.
-1. Clone the [Slicer 2 Repo](https://github.com/mdfbaam/ORNL-Slicer-2.git) using your git client. Be sure to recursively clone submodules.
+1. Clone the [Slicer 2 Repo](https://github.com/ORNLSlicer2/Slicer-2.git) using your git client. Be sure to recursively clone submodules.
 2. Make a new branch and give it a name that uniquely identifies it as yours. Typically, we name branches with our first names.
 3. Open a command prompt. Then, navigate to `your_slicer_directory\scripts`. Run the following command: `py -m pip install -r .\requirements.txt`
 4. Once you have checked out your new branch, open the `CMakeLists.txt` file in the root of the Slicer 2 project.
@@ -96,11 +83,8 @@ Now that you have the required dependencies, you can clone, build, and run Slice
 # General Workflow
 Our general workflow is the standard workflow as outlined by Github.  A summary can be found here: https://guides.github.com/introduction/flow/.  
 
-Before you begin making contributions to Slicer 2, you must have an issue from our issue tracker assigned to you.   Issues are not limited to bugs, but also include new features.  You will make code changes in your own branch, after pulling from the `dev` branch.  You should keep your branch up to date with `dev` as you work. Once your changes are ready, submit a pull-request to merge your changes into `dev`.  Your pull-request **must** reference the appropriate issue in the issue tracker.  Your pull-request will then be reviewed by an admin and either approved for merge or rejected with comments on what needs to be changed.  Once approved, you can merge your changes.  Pull-request reviews will generally happen once a week on Monday with exceptions for high priority hot-fixes and bugs.
+Before you begin making contributions to Slicer 2, you must have an issue from our issue tracker assigned to you.   Issues are not limited to bugs, but also include new features.  You will make code changes in your own branch, after pulling from the `master` branch.  You should keep your branch up to date with `master` as you work. Once your changes are ready, submit a pull-request to merge your changes into `dev`.  Your pull-request **must** reference the appropriate issue in the issue tracker.  Your pull-request will then be reviewed by an admin and either approved for merge or rejected with comments on what needs to be changed. 
 
 As you're developing, you may discover bugs that should be added to the tracker.  Please review our wiki page on the proper form for submitting issues here: [[Submitting Issues|Submitting Issues]].  Any issue that does not conform to the standard will be removed.  The tracker can be found here: https://github.com/mdfbaam/ORNL-Slicer-2/issues
 
-Additionally, please also review the coding standards for Slicer 2 ([[Coding Standards|Coding Standards]] ) as well as good design principles ([[OOP Design Standards|OOP Design Standards]]).  Both sets of guidelines will be applied to any code submissions.  Code not meeting these guidelines will be rejected for revision.
-
-You may also want to review the class overview page where the general outline of Slicer 2's classes is described ([[Slicer 2 Class Description|Slicer 2 Class Description]]).
-
+Additionally, please also review the coding standards for Slicer 2 ([[Coding Standards|Coding Standards]] ). These guidelines will be applied to any code submissions.  Code not meeting these guidelines will be rejected for revision. In general, we are not hypervigilant about all the listed standards. One big one is the number of columns in a line. You're welcome to exceed it within reason. What we don't want is having to scroll horizontally for days to read the end of the line. Any existing code can be viewed for an example of what contributions should look like.
