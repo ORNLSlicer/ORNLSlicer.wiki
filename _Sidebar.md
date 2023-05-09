@@ -41,12 +41,6 @@
   <li>
     <a href="Libraries-&-their-Licenses">Libraries & their Licenses</a>
   </li>
-  <li>
-    <a href="Useful-Resources">Useful Resources</a>
-  </li>
-  <li>
-    <a href="Creating-an-Installer">Creating an Installer</a>
-  </li>
 </ul>
 </details>
 
