@@ -9,6 +9,11 @@
     <a href="Previous Releases">Previous Releases</a>
   </li>
 </ul>
+<ul>
+  <li>
+    <a href="Slicer 2 Documentation">Slicer 2 Documentation</a>
+  </li>
+</ul>
 </details>
 
 <details open>
