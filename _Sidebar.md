@@ -47,6 +47,16 @@
 
 
 <details open>
+<summary>Miscellaneous</summary>
+<ul>
+  <li>
+    <a href="Relevant Papers">Relevant Papers</a>
+  </li>
+  <li>
+    <a href="Libraries-&-their-Licenses">Libraries & their Licenses</a>
+  </li>
+</ul>
+</details>
 <summary><a href="Submitting-Issues">Submitting Issues</a></summary>
 <summary><a href="Citation Information">Citation Information</a></summary>
 </details>
