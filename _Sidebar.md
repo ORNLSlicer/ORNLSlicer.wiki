@@ -6,10 +6,10 @@
 <summary>Users</summary>
 <ul>
   <li>
-    <a href="Previous Releases">Previous Releases</a>
-  </li>
-  <li>
     <a href="Slicer 2 Documentation">Slicer 2 Documentation</a>
+  </li>
+<li>
+    <a href="Release Update Log">Release Update Log</a>
   </li>
 </ul>
 </details>
