@@ -18,5 +18,5 @@ All that is needed to setup automatic Doxygen builds is the instillation of a co
 The generated Doxygen static website can be be accessed by opening the index.html file in `<slicer 2 build dir>/doc/html/index.html`. It is recommended you make a shortcut to open this HTML website in your browser for easier access. Everytime Slicer 2 is built, this website will be regenerated for you, however your HTML shortcut will continue to work.
 
 ## Documenting with Doxygen
-For specific rules on what Doxygen comments we require in the Slicer 2 project please see the [Comment Style](https://github.com/mdfbaam/ORNL-Slicer-2/wiki/Comment-Style) page.
+For specific rules on what Doxygen comments we require in the Slicer 2 project please see the [Comment Style](https://github.com/ORNLSlicer/Slicer-2/wiki/Comment-Style) page.
 In addition, [this cheatsheet](https://www.mitk.org/images/1/1c/BugSquashingSeminars$2013-07-17-DoxyReference.pdf) provides an excellent overview of the many commands Doxygen supports.

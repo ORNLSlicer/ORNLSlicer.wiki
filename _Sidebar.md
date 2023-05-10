@@ -6,10 +6,13 @@
 <summary>Users</summary>
 <ul>
   <li>
-    <a href="Previous Releases">Previous Releases</a>
-  </li>
-  <li>
     <a href="Slicer 2 Documentation">Slicer 2 Documentation</a>
+  </li>
+<li>
+    <a href="Release Update Log">Release Update Log</a>
+  </li>
+<li>
+    <a href="Submitting Issues">Submitting Issues</a>
   </li>
 </ul>
 </details>
@@ -44,6 +47,9 @@
   <li>
     <a href="Building-on-Linux">Building on Linux</a>
   </li>
+<li>
+    <a href="Class Documentation">Class Documentation</a>
+  </li>
 </ul>
 </details>
 
@@ -58,9 +64,6 @@
   </li>
  <li>
     <a href="Slicer 2 Citation and Copyright Information">Citation Information</a>
-  </li>
-<li>
-    <a href="Submitting Issues">Submitting Issues</a>
   </li>
 </ul>
 </details>
