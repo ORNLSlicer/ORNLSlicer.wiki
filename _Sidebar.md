@@ -47,9 +47,6 @@
   <li>
     <a href="Building-on-Linux">Building on Linux</a>
   </li>
-<li>
-    <a href="Class Documentation">Class Documentation</a>
-  </li>
 </ul>
 </details>
 
