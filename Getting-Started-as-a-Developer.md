@@ -35,7 +35,7 @@ We provide our dependencies as a set of pre-built binaries for MSVC 2022 (v14.3x
     - If you are using the CLI version of git, the following commands will download the repo:
       ```
       > git lfs install
-      > git clone git@github.com:mdfbaam/ORNL-Slicer-2.git
+      > git clone git@github.com:ORNLSlicer/Slicer-2.git
       ```
       Note this assumes that you have SSH keys setup for your GitHub account.
 
