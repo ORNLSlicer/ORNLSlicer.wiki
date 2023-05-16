@@ -39,9 +39,11 @@ We provide our dependencies as a set of pre-built binaries for MSVC 2022 (v14.3x
       ```
       Note this assumes that you have SSH keys setup for your GitHub account.
 
-6. Download the dependencies zip: https://github.com/ORNLSlicer/prebuilt/raw/master/slicer2/build/msvc143_deps.zip
-    - Extract this zip file to the `contrib` folder.
-    - Rename the extracted `vcpkg-export-xxxxxxxxx` folder to simply `vcpkg`
+6. <s>Download the dependencies zip: https://github.com/ORNLSlicer/prebuilt/raw/master/slicer2/build/msvc143_deps.zip</s>
+   <s> - Extract this zip file to the `contrib` folder.</s>
+   <s> - Rename the extracted `vcpkg-export-xxxxxxxxx` folder to simply `vcpkg`</s>
+
+     - Prebuilts are not provided as yet, but will be in the near future. For now, devs must setup vcpkg themselves and create their own dependencies. VCPKG instructions can be found [here](https://github.com/ORNLSlicer/Slicer-2/wiki/vcpkg).
 
 7. Configure QtCreator to use MSVC.
     - Go to `Edit > Preferences`.
