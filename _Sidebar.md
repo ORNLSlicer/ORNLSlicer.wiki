@@ -24,6 +24,9 @@
     <a href="Getting-Started-as-a-Developer">Getting Started</a>
   </li>
   <li>
+    <a href="vcpkg">VCPKG Instructions</a>
+  </li>
+  <li>
     <a href="Coding-Standards">Coding Standards</a>
   </li>
   <li>
