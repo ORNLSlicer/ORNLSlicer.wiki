@@ -24,6 +24,9 @@
     <a href="Getting-Started-as-a-Developer">Getting Started</a>
   </li>
   <li>
+    <a href="vcpkg">VCPKG Instructions</a>
+  </li>
+  <li>
     <a href="Coding-Standards">Coding Standards</a>
   </li>
   <li>
@@ -46,9 +49,6 @@
   </li>
   <li>
     <a href="Building-on-Linux">Building on Linux</a>
-  </li>
-<li>
-    <a href="Class Documentation">Class Documentation</a>
   </li>
 </ul>
 </details>

@@ -1,84 +1,64 @@
 This guide will help you get started with the ORNL Slicer 2 codebase. It's assumed you already know how to write C++ and know that Git is a version control system.
 
-We recommend that you use a Windows machine for development because it is what most of our developers are using. There is limited support for Linux.
+## VCPKG Export
 
-# Getting the Tools
-You will need a few things before you begin development on the project. You should install the tools in this order:
+We provide our dependencies as a set of pre-built binaries for MSVC 2022 (v14.3x).
 
-### 1. A Git client. Some examples are:
-   - [Sourcetree](https://www.sourcetreeapp.com/)
-   - [Github Desktop](https://desktop.github.com/)
-   - Gitkraken
-   - CLI options (if you already know how to use git):
-      - Git Bash for Windows
-      - `git` on Linux
+1. Download a git client - any will work as long as they support LFS.
+    - [Sourcetree](https://www.sourcetreeapp.com)
+    - [Github Desktop](https://desktop.github.com)
+    - [Git on Windows](https://git-scm.com/download/win)
 
-### 2. Git LFS. 
-   >This may be bundled with your git client. You can skip this step if you chose Sourcetree or Github Desktop.
-   
-   - We use this to store binary files, such as images, models, & data
-   -  Download here: https://git-lfs.github.com/
-   > **Do not** clone the repo without first installing LFS! Otherwise, you will need to re-clone it.
+2. Download [Build Tools for Visual Studio 2022](https://aka.ms/vs/17/release/vs_BuildTools.exe).
+    - You may also download the full [Visual Studio Suite](https://visualstudio.microsoft.com/downloads/) if you 
+      would like to use that as your IDE.
+    - The only required package is `Desktop Development with C++`.
+    - Also grab the [Windows 10 SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) to get the
+      CDB debugger. You only need the debugger from this package.
+    
+3. Download [CMake](https://cmake.org/download/) and [Ninja](https://github.com/ninja-build/ninja/releases).
+    - For CMake, use the installer executable. When installing make sure you check `Add to System Path`.
+    - For Ninja, it is a standalone executable. You will have to add it to your PATH manually.
+        1. Copy Ninja somewhere that makes sense. For instance `C:/devel/tools/ninja/` or `C:/Program Files/Ninja/`.
+        2. Go to control panel and open `Edit environment variables for your account`.
+        3. Click on `PATH` and then the Edit button.
+        4. In the new box that pops up, click new and enter the path that you copied Ninja to.
 
-### 3. A C++ Compiler
-   - Windows: Install [Visual Studio 2019](https://visualstudio.microsoft.com/vs/older-downloads/) with the following package(s):
-	   -  Desktop development with C++ 
-   -  Linux: you should already know how this works.
-  
- ### 4. Qt
-   - Open Source Qt: https://www.qt.io/download-open-source
-   - You will have to make a free account to download & install
-   - Select "Custom Installation"
-      - Under **Qt 5.15.2**, select these packages:
-         - MSVC 2019 (64-bit)
-         - Sources (As of July 2022 - don't install; [Qt bug](https://bugreports.qt.io/browse/QTBUG-104862) prevents download of this package and including it in install will abort the installation)
-         - Qt Charts
-         - Qt Data Visualization  (optional, but occasionally useful for debug)
-         - Qt Debug Information Files
-      - Under developer and designer tools, select:
-         - Qt Creator Debugger Support 
-         - Debugging Tools for Windows
-         - Cmake
-         - Ninja
-### 5. Python
-   - This project uses a python script to automatically generate the settings configuration file
-   - Download here: https://www.python.org/downloads/
-   - Select 'add to PATH' option during install. Accept all other default options
-### 6. Perl
-   - This project uses an additional module  with dependencies on perl to build
-   - Perl for Windows: https://strawberryperl.com/
+4. Download [Qt Creator](https://github.com/qt-creator/qt-creator/releases).
+    - You should grab the qtcreator-Windows-MSVC-xxxxxxxx.7z release. This contains a portable executable of QtCreator 
+      that can be run anywhere.
+    - Extract this 7z and run `bin/qtcreator.exe` to start the IDE.
+    - You may use any other IDE you wish - adapt the instructions as necessary for your setup.
 
-### 7. (Optional)  An IDE
-   - Qt comes bundles with Qt Creator; this is what most of our developers use
-   - You can use any IDE you're comfortable with, such as CLion or VS2019.
-  	
-### 8. Cmake 
-   > CMake comes bundled with new versions of Qt, so a separate install is no longer necessary
-   - Be sure to install in system path
-   - Download here:  https://cmake.org/download/
+5. Download the repo sources: https://github.com/ORNLSlicer/Slicer-2
+    - Ensure that you download with LFS.
+    - If you are using the CLI version of git, the following commands will download the repo:
+      ```
+      > git lfs install
+      > git clone git@github.com:ORNLSlicer/Slicer-2.git
+      ```
+      Note this assumes that you have SSH keys setup for your GitHub account.
 
-### 9. (Optional) Automatic Doxygen Generation
-   - See the [Generating Documentation with Doxygen](https://github.com/mdfbaam/ORNL-Slicer-2/wiki/Generating-Documentation-with-Doxygen) page for more info on how to setup Automatic Doxygen Builds
+6. Download the dependencies zip: https://github.com/mdfbaam/prebuilt/raw/master/slicer2/build/msvc143_deps.zip<
+    - Extract this zip file to the `contrib` folder.
+    - Rename the extracted `vcpkg-export-xxxxxxxxx` folder to simply `vcpkg`.
+    - If you wish to create your own dependencies, VCPKG instructions can be found [here](https://github.com/ORNLSlicer/Slicer-2/wiki/vcpkg).
 
-### 10. (Optional) GPU Acceleration using NVIDIA CUDA
-   - [CUDA installation instructions](https://github.com/mdfbaam/ORNL-Slicer-2/wiki/GPU-Acceleration-in-Slicer-2)
-
-
-> If you are using a machine at the MDF or a Unix system, you may already have some of these tools installed.
-
-
-# Setting up the Project
-1. Clone the [Slicer 2 Repo](https://github.com/ORNLSlicer2/Slicer-2.git) using your git client. Be sure to recursively clone submodules.
-2. Make a new branch and give it a name that uniquely identifies it as yours. Typically, we name branches with our first names.
-3. Open a command prompt. Then, navigate to `your_slicer_directory\scripts`. Run the following command: `py -m pip install -r .\requirements.txt`
-4. Once you have checked out your new branch, open the `CMakeLists.txt` file in the root of the Slicer 2 project.
-5. Click Build > Run CMake
-6. Build and run project.
-   - In Qt Creator, you can select between 3 "Run" profiles:
-      - Debug: Includes all the debug info, might take a long time to build
-      - Release: No debug info, will build faster
-      - Release with Debug Info: includes limited debug information, builds faster than true Debug but slower than Release  
-   - The first build will take a significant amount of time regardless of which profile is used.
+7. Configure QtCreator to use MSVC.
+    - Go to `Edit > Preferences`.
+    - Under `Kits > Kits`, check if a kit was automatically found.
+    - If not, add a new kit. 
+        1. Name the kit `MSVC 143`.
+        2. Under C/C++ compiler, choose `Microsoft Visual C++ compiler 17.3.xxxxx.xxx (amd64)`
+        3. Under debugger, choose `Auto detected CDB at C:\...`
+        4. Under CMake tool, choose `System CMake at C:\...`
+        5. For CMake generator, click change. In the box that pops up choose `Ninja` as your generator and `<none>`
+           for the extra generator.
+    - Mark this kit as default.
+           
+8. Open the CMakeLists.txt in QtCreator.
+    - Configure your build types / build directories (the defaults are fine) and click continue.
+    - You should be now be able to compile the project.
 
 # General Workflow
 Our general workflow is the standard workflow as outlined by Github.  A summary can be found here: https://guides.github.com/introduction/flow/.  

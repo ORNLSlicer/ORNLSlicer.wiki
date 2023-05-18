@@ -1,33 +1,40 @@
-Linux support is currently in a development stage - as it is used mostly for developers. Production builds of Linux may not be supported as well as they are on Windows, but if you find bugs you should still report them.
+Linux support is currently in a development stage as it is used mostly for developers. Production builds of Linux may not be supported as well as they are on Windows, but if you find bugs you should still report them.
 
 # Getting dependencies
-A good chunk of the dependencies are contained within our `contrib` folder. However until we finalize our build system, some are unfortunately external. There are two options for getting external dependencies: using [Nix](https://nixos.org/) or using your distribution's own package manager.
+There are two options for getting external dependencies: using [Nix](https://nixos.org/) or using your distribution's own package manager.
 
 ## Option 1: Nix
-Nix is a build system / package manager that allows developers to specify the exact manor that a package should be built. Currently we only use Nix for its package manager qualities (a proper flake or default.nix coming soon-ish).
+Nix is a build system / package manager that provides means to deterministically build and distribute software. It provides a number of useful facilities for both developers and package consumers alike.
 
-You can get Nix by following the quick install instructions [here](https://nixos.org/download.html). The gist of it is that you want to run the following command as a normal user on a system where you have root access:
-```bash
-$ curl -L https://nixos.org/nix/install | sh
-```
-This will walk you through the install. Be aware that it adds entries to the current users `$PATH` variable in `.bash_profile`, so make adjustments as necessary for your setup.
+There are a couple of different ways you can get Nix - either via the [official installer](https://nixos.org/download.html) or the [Determinate Systems installer](https://github.com/DeterminateSystems/nix-installer). We recommend the Determinate Systems installer as it automatically enables the usage of Nix flakes which is our preferred method of interacting with Nix. If you install via the official installer, be sure to enable flakes. See [here](https://nixos.wiki/wiki/Flakes) for more details.
 
-Once you have Nix, just navigate to the Slicer 2 directory and run `nix-shell`. This will download all the requirements and dump you in a shell with all the correct dependencies available. You must be in this shell to build and run. If adjustments need to be made, check out the `shell.nix` file in the project directory and make whatever changes you require. You can now skip to [the building section](#Building).
+Once you have Nix, just navigate to the Slicer 2 directory and run `nix develop`. This will download all the requirements and dump you in a shell with all the correct dependencies available. You must be in this shell to build and run. If adjustments need to be made, check out the `flake.nix` file in the project directory and make whatever changes you require.
+
+You can now skip to [the building section](#Building).
 
 ## Option 2: Native 
-Nix is convenient when it works but can be a massive pain when it doesn't. For the situations where this is the case, here are the dependencies that you can install using your native package manager.
+If you cannot install Nix for whatever reason, you may also use your native package manager. The required packages are as follows:
+
 ```
-======================
-| Package  | Version |
-======================
-| CMake    | >=3.17  |
-| Ninja    | Any     |
-| Boost    | 1.72    |
-| CGAL     | 5.x     |
-| GMP      | Any     |
-| MPFR     | Any     |
-| Qt5 Base | >=5.9   |
-======================
+GCC/G++
+git
+git-lfs
+cmake
+ninja
+assimp
+cgal
+eigen3
+gmp
+mpfr
+nlohmann_json
+qt5-base
+qt5-charts
+qt5-base-private (if not bundled with qt5-base)
+```
+
+On `Ubuntu 22.04` you can install these packages with the following command:
+```
+sudo apt install cmake g++ git git-lfs libassimp-dev libcgal-dev libeigen3-dev libgmp-dev libmpfr-dev libqt5charts5-dev ninja-build nlohmann-json3-dev qtbase5-private-dev qtbase5-dev
 ```
 
 # Building
@@ -36,11 +43,12 @@ Once the dependencies are squared away, you can do the typical CMake dance to ge
 # From the Slicer 2 dir
 $ mkdir build
 $ cd build
-$ cmake ../
+
+# Build with Ninja
+$ cmake .. -GNinja 
 $ ninja
 # Building...
+
 # Run it!
 $ ./ornl_slicer_2
 ```
-
-That's really it! If there is some confusion or something described here is incorrect, feel free to reach out to cadkin on Github.

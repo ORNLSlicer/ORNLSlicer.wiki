@@ -1,5 +1,7 @@
 Below you will find a list of papers that touch on numerous topics related to path planning and Slicer 2. Please cite these as appropriate:
 
+* A novel approach for adaptive skeleton toolpath generation (Publication pending).
+
 * [Automated Path Planning for Wire Feeding in Large Format Polymer Additive Manufacturing](https://repositories.lib.utexas.edu/handle/2152/117311)
 
 * [Hybrid Curve Fitting For Reducing Motion Commands In Object Construction](https://www.osti.gov/biblio/1906597)
