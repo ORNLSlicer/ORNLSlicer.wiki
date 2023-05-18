@@ -4,8 +4,6 @@ This will house all the documentation for ORNL Slicer 2's inner workings, how to
 
 # Users:
 
-[[Previous Releases]]
-
 [[Submitting Issues]]
 
 [[Relevant Papers]]
