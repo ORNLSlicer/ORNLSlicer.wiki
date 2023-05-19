@@ -5,7 +5,7 @@ SLUG is a yearly seminar held to discuss path planning and developments with Sli
 
 ### Intro
 * [PDF](SLUG-2023/SLUG-2023-Intro.pdf)
-
+* [Video](https://youtu.be/vkjOuM_GwnI)
 
 ### Sparse Grids for Hybrid
 * [PDF](SLUG-2023/SLUG-2023-Sparse-Grids.pdf)
