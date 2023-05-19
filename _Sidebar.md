@@ -65,5 +65,8 @@
  <li>
     <a href="Slicer 2 Citation and Copyright Information">Citation Information</a>
   </li>
+ <li>
+    <a href="SLUG">SLUG Archive</a>
+ </li>
 </ul>
 </details>
