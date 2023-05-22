@@ -60,6 +60,63 @@ We provide our dependencies as a set of pre-built binaries for MSVC 2022 (v14.3x
     - Configure your build types / build directories (the defaults are fine) and click continue.
     - You should be now be able to compile the project.
 
+# Other Topics
+
+## Python 3
+
+We use Python to auto-generate the master settings JSON file from a spreadsheet. If you want this to be run 
+automatically you must install python.
+
+1. Download [Python3](https://www.python.org/downloads/) and install.
+    - You should download the newest installer.
+    - While installing, make sure you enable PIP and elect to have Python added to your path. You can choose
+      either system path (all users have access) or user path (only you will have access).
+      
+2. Open a Powershell and use pip to install dependencies.
+    - Navigate to `$REPO_ROOT/lib/libslicer2/scripts/ods/` with `cd`.
+    - Run the following to required dependencies:
+      ```
+      > pip install -r requirements.txt
+      ```
+      
+3. Rerun the CMake.
+    - Make sure you restart your IDE first.
+    - In QtCreator, use `Build > Clear CMake Configuration` and then `Build > Run CMake`.
+    - The `master.json` will now be automatically generated if mss.ods changes.
+
+## CUDA
+
+CUDA is used to provide GPU acceleration for various algorithms. We optionally support this so as long as you aren't
+working on GPU algorithms you probably don't need this. If you are however, use the following steps to get everything
+setup.
+
+1. Download the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) and install.
+    - Since we use C++ 20, you must use CUDA 12.0 or greater.
+    - All the default options should be fine during install.
+
+2. After installation, rerun the top level CMake.
+    - Make sure you restart your IDE first.
+    - In QtCreator, use `Build > Clear CMake Configuration` and then `Build > Run CMake`.
+    
+For more information, see the wiki page on [CUDA]().
+    
+## Doxygen
+
+Doxygen is used to automatically generate documentation pages from source code. This is optional. Besides being helpful
+externally, it is also helpful internally as a quick reference to any part of the code-base.
+
+1. Download and install both [Doxygen](https://www.doxygen.nl/download.html) and [Graphviz](https://graphviz.org/download/).
+
+2. After installation, rerun the top level CMake.
+    - Make sure you restart your IDE first.
+    - In QtCreator, use `Build > Clear CMake Configuration` and then `Build > Run CMake`.
+    - Doxygen information will be generated every time the CMake is run.
+    - If you would like to generate docs every time the project is built, set `slicer2view_DOC_CONTINUOUS` to ON
+      in the CMake. If you do so, please note that you should build `slicer2view` on a fast storage device to
+      cut down on doc build time.
+
+For more information, see the wiki page on [Doxygen]().
+
 # General Workflow
 Our general workflow is the standard workflow as outlined by Github.  A summary can be found here: https://guides.github.com/introduction/flow/.  
 
