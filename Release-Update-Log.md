@@ -1,4 +1,21 @@
-# Version 0.99.7 - Release 5/20/23 (Expected)
+# Version 0.99.7 - Released 6/16/23
+
+New features:
+- GCode layer/segment play button.
+    - You can now walk through the segments in the order they are printed and play them back in sequence.
+- Inset region over-sizing.
+    - The inset region can now have an arbitrary offset from the original position calculation.
+- Support for Tormach GCode output.
+- Layers in parts can now have their grouping tolerance manually tweaked to prevent incorrect layer assignments for unaligned parts.
+
+Bug fixes:
+- Layer time calculation for feedrate scaling.
+- Various fixes for skeleton regions.
+- Settings/Clipping meshes loaded from the quick menu now load with the correct type.
+- GCode updates for MVP Syntax.
+- Fixes object location saving in project files.
+- Fixes for spiralize time estimation.
+
 
 # Version 0.99.6 - Released 3/30/23
 * Meld syntax CSV output for discrete feed
