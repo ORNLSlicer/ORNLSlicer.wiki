@@ -117,9 +117,9 @@ Since we have an internal fork of VCPKG, you must update the fork to update the 
 1. Export a new zip file with the built dependencies:
     - Run:
       ```
-      > vcpkg --triplet x64-windows export --zip assimp libarchive boost cgal openvdb nlohmann-json eigen3 qt5 qt5-charts [any_additional_dependencies]
+      > vcpkg --triplet x64-windows export --7zip assimp libarchive boost cgal openvdb nlohmann-json eigen3 qt5 qt5-charts [any_additional_dependencies]
       ```
-    - This will generate a zip file titled `vcpkg-export-20xxxxxx-xxxxxx.zip`.
+    - This will generate a 7zip file titled `vcpkg-export-20xxxxxx-xxxxxx.7z`.
 2. Upload the new dependency bundle to the [prebuilt](https://github.com/mdfbaam/prebuilt) repository via LFS.
     - If this is replacing the old dependency bundle make sure you let the team know.
     
