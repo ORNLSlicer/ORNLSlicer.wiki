@@ -39,8 +39,8 @@ We provide our dependencies as a set of pre-built binaries for MSVC 2022 (v14.3x
       ```
       Note this assumes that you have SSH keys setup for your GitHub account.
 
-6. Download the dependencies zip: https://github.com/mdfbaam/prebuilt/raw/master/slicer2/build/msvc143_deps.zip
-    - Extract this zip file to the `contrib` folder.
+6. Download the dependencies zip: https://github.com/mdfbaam/prebuilt/raw/master/slicer2/build/msvc143_deps.7z
+    - Extract this 7z file to the `contrib` folder.
     - Rename the extracted `vcpkg-export-xxxxxxxxx` folder to simply `vcpkg`.
     - If you wish to create your own dependencies, VCPKG instructions can be found [here](https://github.com/ORNLSlicer/Slicer-2/wiki/vcpkg).
 
