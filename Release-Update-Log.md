@@ -1,3 +1,8 @@
+# Version 0.99.8 - Released 9/29/23
+
+Bug fixes:
+-Fixed issue that would cause next farthest to crash. Updated logic to fix various edge cases.
+
 # Version 0.99.7 - Released 6/16/23
 
 New features:
