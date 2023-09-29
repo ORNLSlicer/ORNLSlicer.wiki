@@ -3,6 +3,7 @@
 Bug fixes:
 - Fixed issue that would cause next farthest choice in optimizations to crash. Updated logic to fix various edge cases.
 - Fixed issue of skeletons being generated outside certain geometries.
+- Fixed implicit transformations on load.
 
 # Version 0.99.7 - Released 6/16/23
 
