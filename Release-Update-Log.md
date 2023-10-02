@@ -4,6 +4,7 @@ New features:
 - New capabilities added to Tormach gcode output.
 - New capabilities for Marlin including purge/dwells.
 - Tip wipe's can now include heights.
+- New algorithm to allow beads to be offset by half a layer height. Removes planar interface to create stronger objects.
 
 Bug fixes:
 - Fixed issue that would cause next farthest choice in optimizations to crash. Updated logic to fix various edge cases.
