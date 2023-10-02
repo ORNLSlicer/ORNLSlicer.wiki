@@ -1,9 +1,15 @@
-# Version 0.99.8 - Released 9/29/23
+# Version 0.99.8 - Released 10/2/23
+
+New features:
+- New capabilities added to Tormach gcode output.
+- New capabilities for Marlin including purge/dwells.
+- Tip wipe's can now include heights.
 
 Bug fixes:
 - Fixed issue that would cause next farthest choice in optimizations to crash. Updated logic to fix various edge cases.
 - Fixed issue of skeletons being generated outside certain geometries.
 - Fixed implicit transformations on load.
+- Fixed issue that would cause sheet lamination to crash.
 
 # Version 0.99.7 - Released 6/16/23
 
