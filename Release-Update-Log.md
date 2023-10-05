@@ -5,12 +5,15 @@ New features:
 - New capabilities for Marlin including purge/dwells.
 - Tip wipe's can now include heights.
 - New algorithm to allow beads to be offset by half a layer height. Removes planar interface to create stronger objects.
+- Added Okuma Syntax.
+- Added variable Z-height for BAAM.
 
 Bug fixes:
 - Fixed issue that would cause next farthest choice in optimizations to crash. Updated logic to fix various edge cases.
 - Fixed issue of skeletons being generated outside certain geometries.
 - Fixed implicit transformations on load.
 - Fixed issue that would cause sheet lamination to crash.
+- Fixed issue where F and S values would be set to 0 with settings regions/meshes.
 
 # Version 0.99.7 - Released 6/16/23
 
