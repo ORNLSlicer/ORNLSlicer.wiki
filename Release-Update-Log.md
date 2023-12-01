@@ -1,3 +1,15 @@
+# Version 0.99.9 - Released 12/1/23
+New features:
+ - Point Optimization. Occurs after island and path optimization to choose specific points upon a path. Path optimizer options have undergone a refactor to accommodate.
+ - Due to new optimizer, options for directionality of pathing have been removed or folded into optimization schemes.
+
+Bug fixes:
+ - Settings meshes can now contain holes and will alter pathing appropriately.
+ - Fixed bug with custom code that would cause Slicer 2 to crash.
+ - Reverted mesh interaction behavior to previous release for translation and rotation.
+ - Fixed bug that caused Slicer 2 to crash when enabling skins.
+ - Fixed bug that could cause the visualization to crash when viewing only a single segment.
+
 # Version 0.99.8 - Released 10/2/23
 
 New features:
