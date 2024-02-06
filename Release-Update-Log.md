@@ -7,7 +7,7 @@
 - Setting for skin spindle adjustment for skeletons on BAAM
 - Added flying start path modifier
 - Fix for spiralize RPM at layer start
-- AML3D Output
+- Added AML3D Output
 
 # Version 0.99.9 - Released 12/1/23
 New features:
