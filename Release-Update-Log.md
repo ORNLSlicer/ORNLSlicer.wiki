@@ -2,7 +2,12 @@
 - Added Krauss Maffei Syntax
 - Added 5-axis Marlin Syntax
 - Added Sandia Syntax
-- Updates to variable Z on BAAM
+- Updates to variable Z on BAAM including improved parsing
+- Total time estimate after each layer in layer times window
+- Setting for skin spindle adjustment for skeletons on BAAM
+- Added flying start path modifier
+- Fix for spiralize RPM at layer start
+- AML3D Output
 
 # Version 0.99.9 - Released 12/1/23
 New features:
