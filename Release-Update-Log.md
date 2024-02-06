@@ -1,3 +1,9 @@
+# Version 0.99.10 - Expected 2/2024
+- Added Krauss Maffei Syntax
+- Added 5-axis Marlin Syntax
+- Added Sandia Syntax
+- Updates to variable Z on BAAM
+
 # Version 0.99.9 - Released 12/1/23
 New features:
  - Point Optimization. Occurs after island and path optimization to choose specific points upon a path. Path optimizer options have undergone a refactor to accommodate.
