@@ -7,6 +7,7 @@ New features:
 - Total time estimate after each layer in layer times window
 - Setting for skin spindle adjustment for skeletons on BAAM
 - Added flying start path modifier
+
 Bug fixes:
 - Fix for spiralize RPM at layer start
 - Updates to variable Z on BAAM including improved parsing
