@@ -1,4 +1,4 @@
-# Version 0.99.10 - Expected 5/3/2024
+# Version 0.99.11 - Expected 5/3/2024
 New features:
 - Total slicing time output in console
 - Updates for settings header on most syntaxes
