@@ -1,4 +1,19 @@
-# Version 0.99.10 - Expected 2/2024
+# Version 0.99.10 - Expected 5/3/2024
+New features:
+- Total slicing time output in console
+- Updates for settings header on most syntaxes
+- Added Marlin Companion file for use with Sierra Software
+- Added Meltio
+
+Bug fixes:
+- Fix for skeleton point optimization
+- Prevent angled slicing from doing forward and angled tip wipes on open loop paths that could collide with build substrate
+- Enable show optimization points for point order optimization strategies
+- Fix for scale factor during cooling
+- Fix for spiralize with variable Z on BAAM
+
+
+# Version 0.99.10 - Released 2/13/2024
 New features:
 - Added Krauss Maffei Syntax
 - Added 5-axis Marlin Syntax
