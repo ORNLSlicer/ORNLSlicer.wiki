@@ -4,6 +4,7 @@ New features:
 - Updates for settings header on most syntaxes
 - Added Marlin Companion file for use with Sierra Software
 - Added Meltio
+- File extensions are maintained for objects in the part view
 
 Bug fixes:
 - Fix for skeleton point optimization
@@ -11,6 +12,7 @@ Bug fixes:
 - Enable show optimization points for point order optimization strategies
 - Fix for scale factor during cooling
 - Fix for spiralize with variable Z on BAAM
+- File names with periods are no longer truncated
 
 
 # Version 0.99.10 - Released 2/13/2024
