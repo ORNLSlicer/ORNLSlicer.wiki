@@ -1,4 +1,4 @@
-# Version 0.99.11 - Expected 5/3/2024
+# Version 1.0 - Expected 5/3/2024
 New features:
 - Total slicing time output in console
 - Updates for settings header on most syntaxes
@@ -13,6 +13,7 @@ Bug fixes:
 - Fix for scale factor during cooling
 - Fix for spiralize with variable Z on BAAM
 - File names with periods are no longer truncated
+- Fix for g-code segment view showing negative numbers for empty layers
 
 
 # Version 0.99.10 - Released 2/13/2024
