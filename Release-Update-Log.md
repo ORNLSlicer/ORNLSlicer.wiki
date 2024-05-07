@@ -1,10 +1,11 @@
-# Version 1.0 - Expected 5/3/2024
+# Version 1.0 - 5/6/2024
 New features:
 - Total slicing time output in console
 - Updates for settings header on most syntaxes
 - Added Marlin Companion file for use with Sierra Software
 - Added Meltio
 - File extensions are maintained for objects in the part view
+- Adamantine Writer
 
 Bug fixes:
 - Fix for skeleton point optimization
