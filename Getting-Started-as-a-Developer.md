@@ -25,10 +25,9 @@ We provide our dependencies as a set of pre-built binaries for MSVC 2022 (v14.3x
         4. In the new box that pops up, click new and enter the path that you copied Ninja to.
 
 4. Download [Qt Creator](https://github.com/qt-creator/qt-creator/releases).
-    - You should grab the qtcreator-Windows-MSVC-xxxxxxxx.7z release. This contains a portable executable of QtCreator 
-      that can be run anywhere.
-    - Extract this 7z and run `bin/qtcreator.exe` to start the IDE.
-    - You may use any other IDE you wish - adapt the instructions as necessary for your setup.
+    - You should grab the qtcreator-Windows-MSVC-xxxxxxxx.7z release as well as qtcreatorcdbext-windows-x64-msvc-xxxxxxxx.7z. These contain a portable executable of QtCreator and support for the CDB debugger.
+    - Move both of these files to `C:/Program Files/QtCreator` and extract both to this location.
+    - The Qt Creator executable is contained within the bin directory. You should pin the application to your taskbar for easy access.
 
 5. Download the repo sources: https://github.com/ORNLSlicer/Slicer-2
     - Ensure that you download with LFS.
