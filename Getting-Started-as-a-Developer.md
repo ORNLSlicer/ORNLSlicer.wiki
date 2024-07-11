@@ -25,9 +25,14 @@ We provide our dependencies as a set of pre-built binaries for MSVC 2022 (v14.3x
         4. In the new box that pops up, click new and enter the path that you copied Ninja to.
 
 4. Download [Qt Creator](https://github.com/qt-creator/qt-creator/releases).
-    - You should grab the qtcreator-Windows-MSVC-xxxxxxxx.7z release as well as qtcreatorcdbext-windows-x64-msvc-xxxxxxxx.7z. These contain a portable executable of QtCreator and support for the CDB debugger.
-    - Move both of these files to `C:/Program Files/QtCreator` and extract both to this location.
-    - The Qt Creator executable is contained within the bin directory. You should pin the application to your taskbar for easy access.
+    - Under `Assets` of the latest stable release, download:
+      - `qtcreator-windows-x64-msvc-xxxxxxx.7z` (Qt Creator)
+      - `qtcreatorcdbext-windows-x64-msvc-xxxxxxx.7z` (CDB Debugger support)
+    - Extract the contents of both 7z files to:
+      - `C:\Program Files\Qt Creator`
+    - The Qt Creator executable will be located within the bin directory at:
+      - `C:\Program Files\Qt Creator\bin\qtcreator.exe`.
+    - Pin the application to your taskbar for easy access.
 
 5. Download the repo sources: https://github.com/ORNLSlicer/Slicer-2
     - Ensure that you download with LFS.
@@ -46,13 +51,14 @@ We provide our dependencies as a set of pre-built binaries for MSVC 2022 (v14.3x
 7. Configure QtCreator to use MSVC.
     - Go to `Edit > Preferences`.
     - Under `Kits > Kits`, check if a kit was automatically found.
-    - If not, add a new kit. 
-        1. Name the kit `MSVC 143`.
-        2. Under C/C++ compiler, choose `Microsoft Visual C++ compiler 17.3.xxxxx.xxx (amd64)`
-        3. Under debugger, choose `Auto detected CDB at C:\...`
-        4. Under CMake tool, choose `System CMake at C:\...`
-        5. For CMake generator, click change. In the box that pops up choose `Ninja` as your generator and `<none>`
-           for the extra generator.
+    - If not, add a new kit with the following properties: 
+      - **Name**: `MSVC 143`
+      - **Compiler**:
+        - **C**: `Microsoft Visual C++ Compiler 17.x.xxxxx.xxx (amd64)`
+        - **C++**: `Microsoft Visual C++ Compiler 17.x.xxxxx.xxx (amd64)`
+      - **Debugger**: `Auto-detected CDB at C:\...`
+      - **CMake Tool**: `System CMake at C:\...`
+      - **CMake generator**: `Ninja`
     - Mark this kit as default.
            
 8. Open the CMakeLists.txt in QtCreator.
