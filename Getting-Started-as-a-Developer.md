@@ -89,22 +89,6 @@ automatically you must install python.
     - In QtCreator, use `Build > Clear CMake Configuration` and then `Build > Run CMake`.
     - The `master.json` will now be automatically generated if mss.ods changes.
 
-## CUDA
-
-CUDA is used to provide GPU acceleration for various algorithms. We optionally support this so as long as you aren't
-working on GPU algorithms you probably don't need this. If you are however, use the following steps to get everything
-setup.
-
-1. Download the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) and install.
-    - Since we use C++ 20, you must use CUDA 12.0 or greater.
-    - All the default options should be fine during install.
-
-2. After installation, rerun the top level CMake.
-    - Make sure you restart your IDE first.
-    - In QtCreator, use `Build > Clear CMake Configuration` and then `Build > Run CMake`.
-    
-For more information, see the wiki page on [CUDA]().
-    
 ## Doxygen
 
 Doxygen is used to automatically generate documentation pages from source code. This is optional. Besides being helpful
