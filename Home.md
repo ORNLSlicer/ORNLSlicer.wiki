@@ -18,4 +18,6 @@ This will house all the documentation for ORNL Slicer 2's inner workings, how to
 
 [[Git Flow and Branches|Git-Standards]]
 
+[[Conventional Commits]]
+
 [[Building on Linux|Building-on-Linux]]
