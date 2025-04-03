@@ -1,5 +1,3 @@
-## Conventional Commits
-
 All commits should adhere to the [Conventional-Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification defined below.
 
 ### Format
