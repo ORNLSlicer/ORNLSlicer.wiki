@@ -91,6 +91,7 @@ In WSL, run the following commands:
   curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | \
   sh -s -- install --extra-conf "trusted-users = $USER"
   ```
+  > If prompted to install `Determinate Nix`, select `n`.
 - **Run**:
     ```
     nix develop -L
