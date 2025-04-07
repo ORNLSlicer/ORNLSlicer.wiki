@@ -16,7 +16,7 @@ Windows Subsystem for Linux (**WSL**) allows you to run a Linux environment dire
 - **If** using an ORNL computer, see [Installing WSL2 on an ORNL Windows Computer](https://code.ornl.gov/groups/mdf/-/wikis/Installing-WSL2-on-an-ORNL-Windows-Computer). 
 - **Otherwise**, proceed with the following:
   - **Open** a **Powershell** window.
-  - **Install WSL2** with `Ubuntu 22.04`:
+  - **Install WSL2** with `Ubuntu 24.04`:
     ```
     wsl --install -d Ubuntu-24.04
     ```
@@ -81,23 +81,22 @@ Setting up SSH keys allows you to authenticate with GitHub securely. **For more 
   ```
   git clone git@github.com:ORNLSlicer/Slicer-2.git
   ```
-  > **If prompted, type `yes` to continue connecting. For authentication issues, refer to the** [Connection Issues](Troubleshooting.md#connection-issues).
+  > **If prompted, type `yes` to continue connecting. For authentication issues, refer to the** [Connection Issues](Troubleshooting#connection-issues).
 
 
-## 7. Set Up the WSL2 Environment
-- **Navigate** to the scripts directory:
+## 7. Install Nix
+In WSL, run the following commands:
+- **Run**:
   ```
-  cd ~/develop/pathcompiler/buildsystem/scripts
+  curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | \
+  sh -s -- install --extra-conf "trusted-users = $USER"
   ```
-- **Run** the setup script:
-  ```
-  bash setup-ubuntu.sh
-  ```
-  > **This installs the compiler toolchain and other tools. Accept default options unless you have specific needs.**
-- **Fix** cursor size issue in **WSL2** (optional):
-  ```
-  bash wsl-mouse-fix.sh
-  ```
+- **Run**:
+    ```
+    nix develop -L
+    ```
+    > **Say yes to all prompts and wait for downloads/builds to complete. This may take some time.**
+    
 
 ## 8. Set Up Visual Studio Code
 - **Install VSCode**:
@@ -114,7 +113,6 @@ Setting up SSH keys allows you to authenticate with GitHub securely. **For more 
   - **Search** `@recommended` to display all recommended extensions for the workspace.
   - **Click** the cloud `Install Workspace Recommended Extensions` icon to the right of `WORKSPACE RECOMMENDATIONS`.
   - **Ensure** the following extensions are installed before continuing:
-    - `C++ TestMate`
     - `Clang-Format`
     - `clangd`
     - `CMake Tools`
@@ -127,18 +125,11 @@ Setting up SSH keys allows you to authenticate with GitHub securely. **For more 
 
 
 ## 9. Build and Run Slicer-2
-- **Configure** the **Nix Environment**:
-  - **Open** a new terminal in **VSCode**:
-    - **Click** `Terminal > New Terminal`.
-  - **Run**:
-    ```
-    nix develop
-    ```
-    > **Wait for downloads/builds to complete. This may take some time.**
+- **Open** a new terminal in **VSCode**: `Terminal > New Terminal`.
 - **Configure** the **LLDB Debugger**:
   - **Find** the path to `lldb-dap`:
     ```
-    which lldb-dap
+    nix develop --command which lldb-dap
     ```
   - **Copy** the output path.
   - **Set** the executable path in **VSCode**:
@@ -149,10 +140,9 @@ Setting up SSH keys allows you to authenticate with GitHub securely. **For more 
   - **Click** the `Build` icon in the bottom-left corner, and select `Generic (llvm-ninja)`.
   - **Navigate** to the `PROJECT OUTLINE` menu in the `CMake` tab.
   - **Select** an executable to set as the Build/Launch target. A good first choice is the examples executable.
-    - **Right-click** `examples (Executable)`.
+    - **Right-click** `slicer2 (Executable)`.
     - **Select** `Set as Build Target` and `Set as Launch/Debug Target`.
   - **Click** `Run > Start Debugging`.
-    > **Close each demo window to proceed to the next.**
 
 
 ---
