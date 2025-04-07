@@ -24,9 +24,6 @@
     <a href="Getting-Started">Getting Started</a>
   </li>
   <li>
-    <a href="Coding-Standards">Coding Standards</a>
-  </li>
-  <li>
     <a href="Generating-the-Master-Settings-File">Generating the Master Settings File</a>
   </li>
   <li>
