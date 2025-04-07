@@ -18,16 +18,13 @@
 </details>
 
 <details open>
-<summary>Developer Basics</summary>
+<summary>Developers</summary>
 <ul>
   <li>
-    <a href="Getting-Started-as-a-Developer">Getting Started</a>
+    <a href="Getting-Started">Getting Started</a>
   </li>
   <li>
     <a href="Coding-Standards">Coding Standards</a>
-  </li>
-  <li>
-    <a href="Comment-Style">Comment Style</a>
   </li>
   <li>
     <a href="Generating-Documentation-with-Doxygen">Generating Documentation with Doxygen</a>
