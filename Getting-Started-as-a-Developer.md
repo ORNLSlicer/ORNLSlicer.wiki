@@ -1,116 +1,164 @@
-This guide will help you get started with the ORNL Slicer 2 codebase. It's assumed you already know how to write C++ and know that Git is a version control system.
+---
+title: Getting Started
+---
 
-## VCPKG Export
+Setting up the development environment on **Windows** is streamlined using **WSL2** (Windows Subsystem for Linux), which allows us to use a cross-compiler for native Windows executables. This simplifies support and enables greater automation. While these instructions are tailored for **Windows with WSL2**, much of the setup also applies to **Linux** and **macOS**—simply omit the WSL-specific steps and use your native shell environment instead.  
+> **Note:** At this time, we only support **Visual Studio Code (VSCode)** as the development environment.
 
-We provide our dependencies as a set of pre-built binaries for MSVC 2022 (v14.3x).
 
-1. Download a git client - any will work as long as they support LFS.
-    - [Sourcetree](https://www.sourcetreeapp.com)
-    - [Github Desktop](https://desktop.github.com)
-    - [Git on Windows](https://git-scm.com/download/win)
+## 1. Enable Windows Long-Path Support
+By default, Windows limits file paths to 260 characters, which can cause issues with deep directory structures used in development. Enabling long path support allows the system to handle longer paths. **For more information, see** [Microsoft's official long path support guide](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=powershell).
+- **Open** a **Powershell** as an `Administrator` and run the following command:
+  ```
+  New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+  ```
+- **Restart** your computer to apply the changes.
 
-2. Download [Build Tools for Visual Studio 2022](https://aka.ms/vs/17/release/vs_BuildTools.exe).
-    - You may also download the full [Visual Studio Suite](https://visualstudio.microsoft.com/downloads/) if you 
-      would like to use that as your IDE.
-    - The only required package is `Desktop Development with C++`.
-    - Also grab the [Windows 10 SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) to get the
-      CDB debugger. You only need the debugger from this package.
-    
-3. Download [CMake](https://cmake.org/download/) and [Ninja](https://github.com/ninja-build/ninja/releases).
-    - For CMake, use the installer executable. When installing make sure you check `Add to System Path`.
-    - For Ninja, it is a standalone executable. You will have to add it to your PATH manually.
-        1. Copy Ninja somewhere that makes sense. For instance `C:/devel/tools/ninja/` or `C:/Program Files/Ninja/`.
-        2. Go to control panel and open `Edit environment variables for your account`.
-        3. Click on `PATH` and then the Edit button.
-        4. In the new box that pops up, click new and enter the path that you copied Ninja to.
 
-4. Download [Qt Creator](https://github.com/qt-creator/qt-creator/releases).
-    - Under `Assets` of the latest stable release, download:
-      - `qtcreator-windows-x64-msvc-xxxxxxx.7z` (Qt Creator)
-      - `qtcreatorcdbext-windows-x64-msvc-xxxxxxx.7z` (CDB Debugger support)
-    - Extract the contents of both 7z files to:
-      - `C:\Program Files\Qt Creator`
-    - The Qt Creator executable will be located within the bin directory at:
-      - `C:\Program Files\Qt Creator\bin\qtcreator.exe`.
-    - Pin the application to your taskbar for easy access.
+## 2. Install WSL2
+Windows Subsystem for Linux (**WSL**) allows you to run a Linux environment directly on Windows without the overhead of a traditional virtual machine. **For detailed guidance, see** [Microsoft's official WSL installation guide](https://learn.microsoft.com/en-us/windows/wsl/install).
+- **If** using an ORNL computer, see [Installing WSL2 on an ORNL Windows Computer](https://code.ornl.gov/groups/mdf/-/wikis/Installing-WSL2-on-an-ORNL-Windows-Computer). 
+- **Otherwise**, proceed with the following:
+  - **Open** a **Powershell** window.
+  - **Install WSL2** with `Ubuntu 22.04`:
+    ```
+    wsl --install -d Ubuntu-24.04
+    ```
+    - **Create** a user account when prompted:
+      - **Choose** any username and password.
+      - **Remember** these credentials for future steps.
 
-5. Download the repo sources: https://github.com/ORNLSlicer/Slicer-2
-    - Ensure that you download with LFS.
-    - If you are using the CLI version of git, the following commands will download the repo:
-      ```
-      > git lfs install
-      > git clone git@github.com:ORNLSlicer/Slicer-2.git
-      ```
-      Note this assumes that you have SSH keys setup for your GitHub account.
+    > **Once the installation is complete, you'll be in an Ubuntu shell. All further commands should be run within this shell. If you're not in the shell, open a PowerShell window and run** `wsl`.
+  - **Update** package lists:
+    ```
+    sudo apt update
+    ```
 
-6. Download the dependencies zip: https://github.com/mdfbaam/prebuilt/raw/master/slicer2/build/msvc143_deps.7z
-    - Extract this 7z file to the `contrib` folder.
-    - Rename the extracted `vcpkg-export-xxxxxxxxx` folder to simply `vcpkg`.
-    - If you wish to create your own dependencies, VCPKG instructions can be found [here](https://github.com/ORNLSlicer/Slicer-2/wiki/vcpkg).
 
-7. Configure QtCreator to use MSVC.
-    - Go to `Edit > Preferences`.
-    - Under `Kits > Kits`, check if a kit was automatically found.
-    - If not, add a new kit with the following properties: 
-      - **Name**: `MSVC 143`
-      - **Compiler**:
-        - **C**: `Microsoft Visual C++ Compiler 17.x.xxxxx.xxx (amd64)`
-        - **C++**: `Microsoft Visual C++ Compiler 17.x.xxxxx.xxx (amd64)`
-      - **Debugger**: `Auto-detected CDB at C:\...`
-      - **CMake Tool**: `System CMake at C:\...`
-      - **CMake generator**: `Ninja`
-    - Mark this kit as default.
-           
-8. Open the CMakeLists.txt in QtCreator.
-    - Configure your build types / build directories (the defaults are fine) and click continue.
-    - You should be now be able to compile the project.
+## 3. Install direnv
+`direnv` is an environment switcher that loads and unloads environment variables depending on the current directory.
+- **Install** `direnv`:
+  ```
+  sudo apt install direnv
+  ```
 
-# Other Topics
 
-## Python 3
+## 4. Install Git LFS
+Git Large File Storage (LFS) handles large files in Git repositories.
+- **Install** `Git LFS`:
+  ```
+  sudo apt install git-lfs
+  git lfs install
+  ```
 
-We use Python to auto-generate the master settings JSON file from a spreadsheet. If you want this to be run 
-automatically you must install python.
 
-1. Download [Python3](https://www.python.org/downloads/) and install.
-    - You should download the newest installer.
-    - While installing, make sure you enable PIP and elect to have Python added to your path. You can choose
-      either system path (all users have access) or user path (only you will have access).
-      
-2. Open a Powershell and use pip to install dependencies.
-    - Navigate to `$REPO_ROOT/lib/libslicer2/scripts/ods/` with `cd`.
-    - Run the following to required dependencies:
-      ```
-      > pip install -r requirements.txt
-      ```
-      
-3. Rerun the CMake.
-    - Make sure you restart your IDE first.
-    - In QtCreator, use `Build > Clear CMake Configuration` and then `Build > Run CMake`.
-    - The `master.json` will now be automatically generated if mss.ods changes.
+## 5. Configure Git to use SSH
+Setting up SSH keys allows you to authenticate with GitHub securely. **For more details, see** [GitHub's official SSH documentation](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
+- **Generate** a new `SSH key`:
+  ```
+  ssh-keygen -t rsa
+  ```
+  - **Press** `Enter` to accept the default save location.
+  - **Press** `Enter` to select no passphrase. Press `Enter` again to confirm no passphrase.
+- **Copy** your public `SSH key`:
+  ```
+  cat ~/.ssh/id_rsa.pub
+  ```
+  - **Select** and copy the entire output.
+- **Add** the `SSH key` to your GitHub account:
+  - **Log in** to GitHub.
+  - **Click** your avatar and select `Settings`.
+  - **Navigate** to `SSH and GPG keys` in the left-hand menu.
+  - **Select** `New SSH key`.
+  - **Paste** the copied key into the `Key` field.
+  - **Set** a `Title` (e.g., `"WSL SSH key"`).
+  - **Click** `Add SSH key`.
 
-## Doxygen
 
-Doxygen is used to automatically generate documentation pages from source code. This is optional. Besides being helpful
-externally, it is also helpful internally as a quick reference to any part of the code-base.
+## 6. Clone the [Slicer-2 Repository](git@github.com:ORNLSlicer/Slicer-2.git)
+- **Create** a directory for the repository (e.g., `~/develop`).
+  ```
+  mkdir ~/develop
+  cd develop
+  ```
+- **Clone** the repository:
+  ```
+  git clone git@github.com:ORNLSlicer/Slicer-2.git
+  ```
+  > **If prompted, type `yes` to continue connecting. For authentication issues, refer to the** [Connection Issues](Troubleshooting.md#connection-issues).
 
-1. Download and install both [Doxygen](https://www.doxygen.nl/download.html) and [Graphviz](https://graphviz.org/download/).
 
-2. After installation, rerun the top level CMake.
-    - Make sure you restart your IDE first.
-    - In QtCreator, use `Build > Clear CMake Configuration` and then `Build > Run CMake`.
-    - Doxygen information will be generated every time the CMake is run.
-    - If you would like to generate docs every time the project is built, set `slicer2view_DOC_CONTINUOUS` to ON
-      in the CMake. If you do so, please note that you should build `slicer2view` on a fast storage device to
-      cut down on doc build time.
+## 7. Set Up the WSL2 Environment
+- **Navigate** to the scripts directory:
+  ```
+  cd ~/develop/pathcompiler/buildsystem/scripts
+  ```
+- **Run** the setup script:
+  ```
+  bash setup-ubuntu.sh
+  ```
+  > **This installs the compiler toolchain and other tools. Accept default options unless you have specific needs.**
+- **Fix** cursor size issue in **WSL2** (optional):
+  ```
+  bash wsl-mouse-fix.sh
+  ```
 
-For more information, see the wiki page on [Doxygen]().
+## 8. Set Up Visual Studio Code
+- **Install VSCode**:
+  - **Download** and install [Visual Studio Code](https://code.visualstudio.com/download) (`User Installer for Windows`).
+- **Launch VSCode**.
+- **Open** the project in **WSL**:
+  - **Click** the green `Open a Remote Window` icon in the bottom-left corner.
+  - **Select** `WSL` or `Connect to WSL`.
+  - **Open** the Slicer-2 folder:
+    - **Click** `File > Open Folder`.
+    - **Navigate** to `/home/<username>/develop/Slicer-2/`.
+- **Install** the **Recommended Extensions**:
+  - **Click** the `Extensions` icon on the left-hand menu.
+  - **Search** `@recommended` to display all recommended extensions for the workspace.
+  - **Click** the cloud `Install Workspace Recommended Extensions` icon to the right of `WORKSPACE RECOMMENDATIONS`.
+  - **Ensure** the following extensions are installed before continuing:
+    - `C++ TestMate`
+    - `Clang-Format`
+    - `clangd`
+    - `CMake Tools`
+    - `direnv`
+    - `EditorConfig for VS Code`
+    - `github.copilot` (optional)
+    - `LLDB DAP`
+    - `Nix`
+    - `WSL`
 
-# General Workflow
-Our general workflow is the standard workflow as outlined by Github.  A summary can be found here: https://guides.github.com/introduction/flow/.  
 
-Before you begin making contributions to Slicer 2, you must have an issue from our issue tracker assigned to you.   Issues are not limited to bugs, but also include new features.  You will make code changes in your own branch, after pulling from the `master` branch.  You should keep your branch up to date with `master` as you work. Once your changes are ready, submit a pull-request to merge your changes into `master`.  Your pull-request **must** reference the appropriate issue in the issue tracker.  Your pull-request will then be reviewed by an admin and either approved for merge or rejected with comments on what needs to be changed. 
+## 9. Build and Run Slicer-2
+- **Configure** the **Nix Environment**:
+  - **Open** a new terminal in **VSCode**:
+    - **Click** `Terminal > New Terminal`.
+  - **Run**:
+    ```
+    nix develop
+    ```
+    > **Wait for downloads/builds to complete. This may take some time.**
+- **Configure** the **LLDB Debugger**:
+  - **Find** the path to `lldb-dap`:
+    ```
+    which lldb-dap
+    ```
+  - **Copy** the output path.
+  - **Set** the executable path in **VSCode**:
+    - **Navigate** to the `LLDB DAP` extension in the `Extensions` tab.
+    - **Click** the gear `Manage` icon and select `Settings`.
+    - **Paste** the copied path into `Lldb-dap: Executable-path`.
+- **Build and Launch Slicer-2**:
+  - **Click** the `Build` icon in the bottom-left corner, and select `Generic (llvm-ninja)`.
+  - **Navigate** to the `PROJECT OUTLINE` menu in the `CMake` tab.
+  - **Select** an executable to set as the Build/Launch target. A good first choice is the examples executable.
+    - **Right-click** `examples (Executable)`.
+    - **Select** `Set as Build Target` and `Set as Launch/Debug Target`.
+  - **Click** `Run > Start Debugging`.
+    > **Close each demo window to proceed to the next.**
 
-As you're developing, you may discover bugs that should be added to the tracker.  Please review our wiki page on the proper form for submitting issues here: [[Submitting Issues|Submitting Issues]].  Any issue that does not conform to the standard will be removed.  The tracker can be found here: https://github.com/ORNLSlicer/Slicer-2/issues
 
-Additionally, please also review the coding standards for Slicer 2 ([[Coding Standards|Coding Standards]] ). These guidelines will be applied to any code submissions.  Code not meeting these guidelines will be rejected for revision. In general, we are not hypervigilant about all the listed standards. One big one is the number of columns in a line. You're welcome to exceed it within reason. What we don't want is having to scroll horizontally for days to read the end of the line. Any existing code can be viewed for an example of what contributions should look like.
+---
+\
+If you ran into any issues with these instructions, please create an [issue](https://github.com/ORNLSlicer/Slicer-2/issues) detailing the errors/points of confusion you encountered.

@@ -12,8 +12,10 @@ This will house all the documentation for ORNL Slicer 2's inner workings, how to
 
 # Developers:
 
-[[Getting started|Getting-Started-as-a-Developer]]
+[Getting-Started-as-a-Developer](Getting-Started-as-a-Developer.md)
 
-[[Code Style and Standards|Coding-Standards]]
+[Coding Standards](Coding-Standards.md)
 
-[[Conventional Commits]]
+[Conventional Commits](Conventional-Commits.md)
+
+[Troubleshooting](Troubleshooting.md)
