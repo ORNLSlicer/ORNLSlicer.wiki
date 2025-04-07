@@ -4,18 +4,18 @@ This will house all the documentation for ORNL Slicer 2's inner workings, how to
 
 # Users:
 
-[[Submitting Issues]]
+[Submitting Issues](Submitting-Issues)
 
-[[Relevant Papers]]
+[Relevant Papers](Relevant-Papers)
 
-[[Citation and Copyright Information | Slicer 2 Citation and Copyright Information]]
+[Citation and Copyright Information](Slicer-2-Citation-and-Copyright-Information)
 
 # Developers:
 
 [Getting Started](Getting-Started)
 
-[Coding Standards](Coding-Standards)
-
 [Conventional Commits](Conventional-Commits)
+
+[ORNL WSL2 Installation](ORNL-WSL2-INstallation)
 
 [Troubleshooting](Troubleshooting)
