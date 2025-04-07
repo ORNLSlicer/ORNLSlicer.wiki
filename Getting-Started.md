@@ -1,151 +1,184 @@
-Setting up the development environment on **Windows** is streamlined using **WSL2** (Windows Subsystem for Linux), which allows us to use a cross-compiler for native Windows executables. This simplifies support and enables greater automation. While these instructions are tailored for **Windows with WSL2**, much of the setup also applies to **Linux** and **macOS**—simply omit the WSL-specific steps and use your native shell environment instead.  
+# Development Environment Setup (Windows via WSL2)
+
+Setting up the development environment on **Windows** is streamlined using **WSL2** (Windows Subsystem for Linux), which enables Linux-based development and cross-compilation for native Windows executables. This approach improves automation and maintainability.
+
+These instructions are tailored for **Windows + WSL2**, but much of the setup is applicable to **Linux** and **macOS** as well—simply skip WSL-specific steps and use your native shell environment.
+
 > **Note:** At this time, we only support **Visual Studio Code (VSCode)** as the development environment.
 
 
-## 1. Enable Windows Long-Path Support
-By default, Windows limits file paths to 260 characters, which can cause issues with deep directory structures used in development. Enabling long path support allows the system to handle longer paths. **For more information, see** [Microsoft's official long path support guide](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=powershell).
-- **Open** a **Powershell** as an `Administrator` and run the following command:
-  ```
-  New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
-  ```
-- **Restart** your computer to apply the changes.
+## 1. Enable Windows Long Path Support
+
+Windows limits file paths to 260 characters by default, which can break builds with deep directory structures. To enable long path support:
+
+1. **Open** a **PowerShell** window as **Administrator**.
+2. **Run** the following command:
+   ```powershell
+   New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" `
+                   -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+   ```
+3. **Restart** your computer to apply the change.
+
+📘 [More info](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=powershell)
 
 
-## 2. Install WSL2
-Windows Subsystem for Linux (**WSL**) allows you to run a Linux environment directly on Windows without the overhead of a traditional virtual machine. **For detailed guidance, see** [Microsoft's official WSL installation guide](https://learn.microsoft.com/en-us/windows/wsl/install).
-- **If** using an ORNL computer, see [ORNL WSL2 Installation](ORNL-WSL2-Installation). 
-- **Otherwise**, proceed with the following:
-  - **Open** a **Powershell** window.
-  - **Install WSL2** with `Ubuntu 24.04`:
-    ```
-    wsl --install -d Ubuntu-24.04
-    ```
-    - **Create** a user account when prompted:
-      - **Choose** any username and password.
-      - **Remember** these credentials for future steps.
+## 2. Install WSL2 (Ubuntu 24.04)
 
-    > **Once the installation is complete, you'll be in an Ubuntu shell. All further commands should be run within this shell. If you're not in the shell, open a PowerShell window and run** `wsl`.
-  - **Update** package lists:
-    ```
-    sudo apt update
-    ```
+**WSL2** provides a native Linux experience inside Windows. We recommend using **Ubuntu 24.04**.
+
+- **For ORNL-managed machines**, follow the [ORNL-specific WSL2 guide](ORNL-WSL2-Installation).
+- **For all others**:
+  
+  1. Open a **PowerShell** window.
+  2. **Run**:
+     ```powershell
+     wsl --install -d Ubuntu-24.04
+     ```
+  3. When prompted, create a **username** and **password** (you'll use these frequently).
+  4. After installation, you'll be dropped into a Linux shell.
+
+     > From this point forward, **all commands should be run inside the Ubuntu shell**. To re-enter later, open PowerShell and run:
+       ```powershell
+       wsl
+       ```
+
+  5. **Update package lists**:
+     ```bash
+     sudo apt update
+     ```
 
 
-## 3. Install direnv
-`direnv` is an environment switcher that loads and unloads environment variables depending on the current directory.
-- **Install** `direnv`:
-  ```
-  sudo apt install direnv
-  ```
+## 3. Install `direnv`
+
+[`direnv`](https://direnv.net/) automatically loads environment variables based on the current directory.
+
+```bash
+sudo apt install direnv
+```
 
 
 ## 4. Install Git LFS
-Git Large File Storage (LFS) handles large files in Git repositories.
-- **Install** `Git LFS`:
-  ```
-  sudo apt install git-lfs
-  git lfs install
-  ```
+
+[Git Large File Storage (LFS)](https://git-lfs.com/) manages large binary files in Git repositories.
+
+```bash
+sudo apt install git-lfs
+git lfs install
+```
 
 
-## 5. Configure Git to use SSH
-Setting up SSH keys allows you to authenticate with GitHub securely. **For more details, see** [GitHub's official SSH documentation](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
-- **Generate** a new `SSH key`:
-  ```
-  ssh-keygen -t rsa
-  ```
-  - **Press** `Enter` to accept the default save location.
-  - **Press** `Enter` to select no passphrase. Press `Enter` again to confirm no passphrase.
-- **Copy** your public `SSH key`:
-  ```
-  cat ~/.ssh/id_rsa.pub
-  ```
-  - **Select** and copy the entire output.
-- **Add** the `SSH key` to your GitHub account:
-  - **Log in** to GitHub.
-  - **Click** your avatar and select `Settings`.
-  - **Navigate** to `SSH and GPG keys` in the left-hand menu.
-  - **Select** `New SSH key`.
-  - **Paste** the copied key into the `Key` field.
-  - **Set** a `Title` (e.g., `"WSL SSH key"`).
-  - **Click** `Add SSH key`.
+## 5. Configure Git SSH Access
+
+Authenticate with GitHub securely using SSH keys:
+
+1. **Generate a new SSH key**:
+   ```bash
+   ssh-keygen -t rsa
+   ```
+   - Press `Enter` to accept default paths.
+   - Press `Enter` twice to skip setting a passphrase.
+
+2. **Display your public key**:
+   ```bash
+   cat ~/.ssh/id_rsa.pub
+   ```
+   - Copy the entire output.
+
+3. **Add the key to GitHub**:
+   - Log in to GitHub.
+   - Go to **Settings > SSH and GPG Keys**.
+   - Click **New SSH Key**.
+   - Paste your key, give it a name (e.g., *WSL SSH*), and click **Add SSH key**.
 
 
-## 6. Clone the [Slicer-2 Repository](git@github.com:ORNLSlicer/Slicer-2.git)
-- **Create** a directory for the repository (e.g., `~/develop`).
-  ```
-  mkdir ~/develop
-  cd develop
-  ```
-- **Clone** the repository:
-  ```
-  git clone git@github.com:ORNLSlicer/Slicer-2.git
-  ```
-  > **If prompted, type `yes` to continue connecting. For authentication issues, refer to the** [Connection Issues](Troubleshooting#connection-issues).
+## 6. Clone the `Slicer-2` Repository
+
+1. **Create a working directory**:
+   ```bash
+   mkdir -p ~/develop
+   cd ~/develop
+   ```
+
+2. **Clone the repository**:
+   ```bash
+   git clone git@github.com:ORNLSlicer/Slicer-2.git
+   ```
+
+   > If prompted, type `yes` to confirm the SSH connection.
+
+   🔧 [Troubleshooting SSH Connection Issues](Troubleshooting#connection-issues)
 
 
 ## 7. Install Nix
-In WSL, run the following commands:
-- **Run**:
-  ```
-  curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | \
-  sh -s -- install --extra-conf "trusted-users = $USER"
-  ```
-  > If prompted to install `Determinate Nix`, select `n`.
-- **Run**:
-    ```
-    nix develop -L
-    ```
-    > **Say yes to all prompts and wait for downloads/builds to complete. This may take some time.**
-    
+
+Nix is used to provide reproducible development environments.
+
+1. **Run**:
+   ```bash
+   curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | \
+   sh -s -- install --extra-conf "trusted-users = $USER"
+   ```
+   > When prompted to install Determinate Nix, type `no`.
+
+2. **Enter the development shell**:
+   ```bash
+   nix develop -L
+   ```
+
+   > This may take time—downloads and builds will run automatically. Approve any prompts.
+
 
 ## 8. Set Up Visual Studio Code
-- **Install VSCode**:
-  - **Download** and install [Visual Studio Code](https://code.visualstudio.com/download) (`User Installer for Windows`).
-- **Launch VSCode**.
-- **Open** the project in **WSL**:
-  - **Click** the green `Open a Remote Window` icon in the bottom-left corner.
-  - **Select** `WSL` or `Connect to WSL`.
-  - **Open** the Slicer-2 folder:
-    - **Click** `File > Open Folder`.
-    - **Navigate** to `/home/<username>/develop/Slicer-2/`.
-- **Install** the **Recommended Extensions**:
-  - **Click** the `Extensions` icon on the left-hand menu.
-  - **Search** `@recommended` to display all recommended extensions for the workspace.
-  - **Click** the cloud `Install Workspace Recommended Extensions` icon to the right of `WORKSPACE RECOMMENDATIONS`.
-  - **Ensure** the following extensions are installed before continuing:
-    - `Clang-Format`
-    - `clangd`
-    - `CMake Tools`
-    - `direnv`
-    - `EditorConfig for VS Code`
-    - `github.copilot` (optional)
-    - `LLDB DAP`
-    - `Nix`
-    - `WSL`
+
+1. **Install VSCode**:
+   - Download from [code.visualstudio.com](https://code.visualstudio.com/download) (choose the *User Installer for Windows*).
+
+2. **Launch VSCode**.
+3. **Connect to WSL**:
+   - Click the green icon in the bottom-left corner.
+   - Choose **WSL: Connect to Ubuntu-24.04**.
+4. **Open the project**:
+   - Go to **File > Open Folder**.
+   - Navigate to `/home/<your-username>/develop/Slicer-2`.
+
+5. **Install recommended extensions**:
+   - Click the **Extensions** icon (left toolbar).
+   - Search for `@recommended`.
+   - Click the **Install Workspace Recommended Extensions** icon.
+   - ✅ Ensure the following are installed:
+     - `Clang-Format`
+     - `clangd`
+     - `CMake Tools`
+     - `direnv`
+     - `EditorConfig for VS Code`
+     - `github.copilot` (optional)
+     - `LLDB DAP`
+     - `Nix`
+     - `WSL`
 
 
 ## 9. Build and Run Slicer-2
-- **Open** a new terminal in **VSCode**: `Terminal > New Terminal`.
-- **Configure** the **LLDB Debugger**:
-  - **Find** the path to `lldb-dap`:
-    ```
-    nix develop --command which lldb-dap
-    ```
-  - **Copy** the output path.
-  - **Set** the executable path in **VSCode**:
-    - **Navigate** to the `LLDB DAP` extension in the `Extensions` tab.
-    - **Click** the gear `Manage` icon and select `Settings`.
-    - **Paste** the copied path into `Lldb-dap: Executable-path`.
-- **Build and Launch Slicer-2**:
-  - **Click** the `Build` icon in the bottom-left corner, and select `Generic (llvm-ninja)`.
-  - **Navigate** to the `PROJECT OUTLINE` menu in the `CMake` tab.
-  - **Select** an executable to set as the Build/Launch target. A good first choice is the examples executable.
-    - **Right-click** `slicer2 (Executable)`.
-    - **Select** `Set as Build Target` and `Set as Launch/Debug Target`.
-  - **Click** `Run > Start Debugging`.
+
+1. **Open a terminal** in VSCode: `Terminal > New Terminal`.
+
+2. **Configure the LLDB Debugger**:
+   - Run:
+     ```bash
+     nix develop --command which lldb-dap
+     ```
+   - Copy the output path.
+   - In VSCode:
+     - Go to the **LLDB DAP** extension settings.
+     - Paste the copied path into `Lldb-dap: Executable Path`.
+
+3. **Build and Launch**:
+   - Click the `Build` icon in the bottom-left, then choose `Generic (llvm-ninja)`.
+   - In the **CMake** tab under **Project Outline**:
+     - Right-click an executable (e.g., `slicer2`).
+     - Select **Set as Build Target** and **Set as Launch/Debug Target**.
+   - Go to **Run > Start Debugging**.
 
 
----
-\
-If you ran into any issues with these instructions, please create an [issue](https://github.com/ORNLSlicer/Slicer-2/issues) detailing the errors/points of confusion you encountered.
+## 💡 Need Help?
+
+If you encounter issues or unclear steps, please [create an issue](https://github.com/ORNLSlicer/Slicer-2/issues) describing the problem and steps to reproduce it.
