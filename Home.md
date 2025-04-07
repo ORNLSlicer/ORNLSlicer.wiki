@@ -16,6 +16,6 @@ This will house all the documentation for ORNL Slicer 2's inner workings, how to
 
 [Conventional Commits](Conventional-Commits)
 
-[ORNL WSL2 Installation](ORNL-WSL2-INstallation)
+[ORNL WSL2 Installation](ORNL-WSL2-Installation)
 
 [Troubleshooting](Troubleshooting)
