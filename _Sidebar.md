@@ -24,16 +24,10 @@
     <a href="Getting-Started-as-a-Developer">Getting Started</a>
   </li>
   <li>
-    <a href="vcpkg">VCPKG Instructions</a>
-  </li>
-  <li>
     <a href="Coding-Standards">Coding Standards</a>
   </li>
   <li>
     <a href="Comment-Style">Comment Style</a>
-  </li>
-  <li>
-    <a href="Git-Standards">Git Standards</a>
   </li>
   <li>
     <a href="Generating-Documentation-with-Doxygen">Generating Documentation with Doxygen</a>
@@ -43,12 +37,6 @@
   </li>
   <li>
     <a href="Adding-a-New-User-Setting">Adding a New User Setting</a>
-  </li>
-  <li>
-    <a href="GPU-Acceleration-in-Slicer-2">GPU Acceleration in Slicer 2</a>
-  </li>
-  <li>
-    <a href="Building-on-Linux">Building on Linux</a>
   </li>
 </ul>
 </details>
