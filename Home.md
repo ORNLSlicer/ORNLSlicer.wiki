@@ -18,4 +18,4 @@ This will house all the documentation for ORNL Slicer 2's inner workings, how to
 
 [Conventional Commits](Conventional-Commits.md)
 
-[Troubleshooting](Troubleshooting.md)
+[Troubleshooting](Troubleshooting)
