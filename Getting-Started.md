@@ -1,7 +1,3 @@
----
-title: Getting Started
----
-
 Setting up the development environment on **Windows** is streamlined using **WSL2** (Windows Subsystem for Linux), which allows us to use a cross-compiler for native Windows executables. This simplifies support and enables greater automation. While these instructions are tailored for **Windows with WSL2**, much of the setup also applies to **Linux** and **macOS**—simply omit the WSL-specific steps and use your native shell environment instead.  
 > **Note:** At this time, we only support **Visual Studio Code (VSCode)** as the development environment.
 
