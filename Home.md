@@ -12,7 +12,7 @@ This will house all the documentation for ORNL Slicer 2's inner workings, how to
 
 # Developers:
 
-[Getting-Started-as-a-Developer](Getting-Started-as-a-Developer)
+[Getting Started](Getting-Started)
 
 [Coding Standards](Coding-Standards)
 
