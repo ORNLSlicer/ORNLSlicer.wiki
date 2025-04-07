@@ -13,7 +13,7 @@ By default, Windows limits file paths to 260 characters, which can cause issues 
 
 ## 2. Install WSL2
 Windows Subsystem for Linux (**WSL**) allows you to run a Linux environment directly on Windows without the overhead of a traditional virtual machine. **For detailed guidance, see** [Microsoft's official WSL installation guide](https://learn.microsoft.com/en-us/windows/wsl/install).
-- **If** using an ORNL computer, see [Installing WSL2 on an ORNL Windows Computer](https://code.ornl.gov/groups/mdf/-/wikis/Installing-WSL2-on-an-ORNL-Windows-Computer). 
+- **If** using an ORNL computer, see [ORNL WSL2 Installation](ORNL-WSL2-Installation). 
 - **Otherwise**, proceed with the following:
   - **Open** a **Powershell** window.
   - **Install WSL2** with `Ubuntu 24.04`:
