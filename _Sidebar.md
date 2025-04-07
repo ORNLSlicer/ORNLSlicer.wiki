@@ -27,9 +27,6 @@
     <a href="Coding-Standards">Coding Standards</a>
   </li>
   <li>
-    <a href="Generating-Documentation-with-Doxygen">Generating Documentation with Doxygen</a>
-  </li>
-  <li>
     <a href="Generating-the-Master-Settings-File">Generating the Master Settings File</a>
   </li>
   <li>
