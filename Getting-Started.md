@@ -122,6 +122,7 @@ Nix is used to provide reproducible development environments.
 
 2. **Enter the development shell**:
    ```bash
+   cd ~/develop/Slicer-2/
    nix develop -L
    ```
 
