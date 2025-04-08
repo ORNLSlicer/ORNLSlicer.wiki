@@ -119,7 +119,9 @@ Nix is used to provide reproducible development environments.
    sh -s -- install --extra-conf "trusted-users = $USER"
    ```
    > ⚠️**When prompted to install Determinate Nix, type `no`.**
+
    > You will then be prompted to install Nix, type `yes`.
+
    > To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh`
 
 2. **Enter the development shell**:
