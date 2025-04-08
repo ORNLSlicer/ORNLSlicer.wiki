@@ -104,7 +104,7 @@ Authenticate with GitHub securely using SSH keys:
    git clone git@github.com:ORNLSlicer/Slicer-2.git
    ```
 
-   > If prompted, type `yes` to confirm the SSH connection.
+   > If prompted, type `yes` to confirm the SSH connection. If nothing happens, click this link:
 
    🔧 [Troubleshooting SSH Connection Issues](Troubleshooting#connection-issues)
 
@@ -118,7 +118,9 @@ Nix is used to provide reproducible development environments.
    curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | \
    sh -s -- install --extra-conf "trusted-users = $USER"
    ```
-   > When prompted to install Determinate Nix, type `no`.
+   > ⚠️**When prompted to install Determinate Nix, type `no`.**
+   > You will then be prompted to install Nix, type `yes`.
+   > To get started using Nix, open a new shell or run `. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh`
 
 2. **Enter the development shell**:
    ```bash
