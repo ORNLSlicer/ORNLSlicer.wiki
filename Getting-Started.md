@@ -118,7 +118,7 @@ Nix is used to provide reproducible development environments.
    curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | \
    sh -s -- install --extra-conf "trusted-users = $USER"
    ```
-   > ⚠️**When prompted to install Determinate Nix, type `no`.**
+   > ⚠️**When prompted to install Determinate Nix, type** `no`.
 
    > You will then be prompted to install Nix, type `yes`.
 
