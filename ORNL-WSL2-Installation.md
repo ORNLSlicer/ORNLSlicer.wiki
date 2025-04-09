@@ -67,5 +67,9 @@ To conform to the enforced security protocols on an ORNL computer, `WSL` must be
       ping -c 10 ornl.gov
       ```
       > If configured correctly, you should see a response from `ornl.gov`. If nothing happens, there is likely an issue with your DNS configuration.
+9. **Update package lists**:
+     ```bash
+     sudo apt update
+     ```
 
 WSL should now be installed!
