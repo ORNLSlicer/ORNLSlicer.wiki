@@ -42,7 +42,7 @@ Windows limits file paths to 260 characters by default, which can break builds w
        wsl
        ```
 
-  5. **Update package lists**:
+- **Update package lists**:
      ```bash
      sudo apt update
      ```
