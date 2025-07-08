@@ -178,6 +178,9 @@ Nix is used to provide reproducible development environments.
 
 3. **Build and Launch**:
    - Click the `Build` icon in the bottom-left, then choose `Generic (llvm-ninja)`.
+   - Open the command pallet (ctrl + shift + p) and search for direnv
+     - Select the option for direnv: Reset and reload environment
+     - When that is complete, select the blue restart button at the bottom right
    - In the **CMake** tab under **Project Outline**:
      - Right-click an executable (e.g., `slicer2`).
      - Select **Set as Build Target** and **Set as Launch/Debug Target**.
